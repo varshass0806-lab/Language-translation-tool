@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Language Translator tool</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f3e8ff;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 0px 15px #9b5de5;
+        border: 2px solid #9b5de5;
+    }
+
+    h2 {
+        text-align: center;
+        color: #6a0dad;
+    }
+
+    label {
+        font-weight: bold;
+        color: #5e239d;
+    }
+
+    textarea, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        margin-top: 10px;
+        border: 2px solid #9b5de5;
+        background: #f7ebff;
+        color: #3a0078;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #9b5de5;
+        color: white;
+        border-radius: 10px;
+        margin-top: 15px;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #7b2cbf;
+    }
+
+    .small-btn {
+        width: 48%;
+        display: inline-block;
+        margin-right: 2%;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Language Translation Tool</h2>
+
+    <label>Enter Text</label>
+    <textarea id="inputText" rows="3" placeholder="Type something..."></textarea>
+
+    <label>Source Language</label>
+    <select id="sourceLang">
+        <option value="en">English</option>
+        <option value="ta">Tamil</option>
+        <option value="hi">Hindi</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+    </select>
+
+    <label>Target Language</label>
+    <select id="targetLang">
+        <option value="ta">Tamil</option>
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+    </select>
+
+    <button onclick="translateText()">Translate</button>
+
+    <label>Translated Output</label>
+    <textarea id="outputText" rows="3" readonly></textarea>
+
+    <button class="small-btn" onclick="copyText()">Copy</button>
+    <button class="small-btn" onclick="speakText()">Text-to-Speech</button>
+</div>
+
+<script>
+// ---------------- OFFLINE TRANSLATION DICTIONARY ----------------
+const dictionary = {
+
+    "hello": { ta: "வணக்கம்", hi: "नमस्ते", es: "Hola", fr: "Bonjour" },
+    "how are you": { ta: "நீங்கள் எப்படி இருக்கிறீர்கள்", hi: "कैसे हो", es: "Cómo estás", fr: "Comment ça va" },
+    "food": { ta: "உணவு", hi: "भोजन", es: "Comida", fr: "Nourriture" },
+    "water": { ta: "தண்ணீர்", hi: "पानी", es: "Agua", fr: "Eau" },
+    "dog": { ta: "நாய்", hi: "कुत्ता", es: "Perro", fr: "Chien" },
+    "cat": { ta: "பூனை", hi: "बिल्ली", es: "Gato", fr: "Chat" },
+    "thank you": { ta: "நன்றி", hi: "धन्यवाद", es: "Gracias", fr: "Merci" },
+    "good morning": { ta: "காலை வணக்கம்", hi: "सुप्रभात", es: "Buenos días", fr: "Bonjour" },
+    "love": { ta: "அன்பு", hi: "प्रेम", es: "Amor", fr: "Amour" },
+    "friend": { ta: "நண்பன்", hi: "दोस्त", es: "Amigo", fr: "Ami" },
+};
+
+// ---------------- TRANSLATION LOGIC ----------------
+function translateText() {
+    let text = document.getElementById("inputText").value.toLowerCase().trim();
+    let target = document.getElementById("targetLang").value;
+
+    if (dictionary[text] && dictionary[text][target]) {
+        document.getElementById("outputText").value = dictionary[text][target];
+    } else {
+        document.getElementById("outputText").value = "⚠ Word not found in offline dictionary.";
+    }
+}
+
+// ---------------- COPY FEATURE ----------------
+function copyText() {
+    let output = document.getElementById("outputText");
+    output.select();
+    navigator.clipboard.writeText(output.value);
+    alert("Copied!");
+}
+
+// ---------------- TEXT TO SPEECH ----------------
+function speakText() {
+    let text = document.getElementById("outputText").value;
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
